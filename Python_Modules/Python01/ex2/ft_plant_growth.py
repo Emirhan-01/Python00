@@ -1,27 +1,31 @@
 class Plant:
-	def __init__(self, name, height, age):
+	def __init__(self, name: str, height: int, age: int):
 		self.name = name
 		self.height = height
 		self.age = age
+		self.total_growth = 0.0
+
 	def show(self):
-		print("=== Day", i, "===")
-		print(f"{self.name}: {self.height}cm {self.age} days old")
+		print(f"{self.name}: {round(self.height, 1)}cm, {self.age} days old")
 
-rose = Plant("Rose", 25, 30)
+	def age_one_day(self):
+		self.age += 1
 
-	i = 1
-	x = 0
-	for i in range(1, 7):
-		i += 1
-		def age(self):
-			self.age += 1
-			self.grow()
-
-		def grow(self):
-			self.height += 1.84968632
-			x += 1.84968632
-	print("Growth this week: ", round(x, 1), "cm", sep="")
+	def grow(self):
+		amount = 0.8
+		self.height += amount
+		self.total_growth += amount
 
 if __name__ == "__main__":
 	print("=== Garden Plant Registry ===")
+	rose = Plant("Rose", 25.0, 30)
 	rose.show()
+
+	for day in range(1, 8):
+		print(f"=== Day {day} ===")
+		rose.age_one_day()
+		rose.grow()
+		rose.show()
+
+	print("Growth this week:", round(rose.total_growth, 1), "cm")
+
