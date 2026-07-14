@@ -1,4 +1,4 @@
-def ft_garden_name():
+def ft_garden_name() -> None:
     garden_name = "Enter garden name : "
     status = "Status : Growing well!"
     input_str = input(garden_name)
